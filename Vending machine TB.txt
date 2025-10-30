@@ -1,0 +1,28 @@
+// Code your testbench here
+// or browse Examples
+module tb;
+  reg clk,reset;
+  reg nickel,dime;
+  wire open;
+  
+  vendmac vm(clk,reset,nickel,dime,open);
+  
+  initial begin
+    clk=0;
+    forever #5 clk = ~clk;
+  end
+  
+  initial begin
+    reset=1; nickel=0; dime=0;
+    #5 reset=0; 
+    
+    #10 nickel = 1;dime=0;
+    #10 nickel = 0;dime=1;
+   // #10 nickel = 0;dime=0;
+    #10 $finish;
+  end
+  
+  initial $monitor("@%gns nickel=%b dime=%b open=%b",$time,nickel,dime,open);
+    
+
+endmodule
